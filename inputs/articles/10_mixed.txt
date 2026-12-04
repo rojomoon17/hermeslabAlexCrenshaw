@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+Office Suite Patch Covers Two Bugs, One Already Exploited
+
+A new Microsoft Office update fixes two vulnerabilities. The first, CVE-2026-124194, affects how Outlook handles certain messages and has already been used in attacks. The second, CVE-2026-31902, is a lower-risk issue found by an internal review with no known exploitation. Users should install the update, and security teams should watch for suspicious email attachments in the meantime.

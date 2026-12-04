@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+Fortinet Urges Customers to Patch Actively Targeted Flaw
+
+Fortinet has released updates for several products after reports that attackers are scanning for vulnerable devices. The issue, tracked as CVE-2025-61624, affects management interfaces exposed to the internet. Administrators are advised to apply the update immediately and restrict interface access to trusted networks. Security teams should also review logs for unusual login attempts from the past two weeks.

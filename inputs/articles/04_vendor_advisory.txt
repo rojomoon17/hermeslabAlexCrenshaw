@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+Monthly Advisory Fixes Medium-Severity Printer Bug
+
+A printer firmware update released this week addresses CVE-2026-23117, a medium-severity issue in the device's web console. The vendor says there is no evidence the bug has been used in attacks. Customers can install the update during normal maintenance windows. The advisory also includes minor stability improvements for network printing.

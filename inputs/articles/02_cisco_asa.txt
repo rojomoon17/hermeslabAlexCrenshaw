@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+Attackers Hit Firewalls Through Cisco ASA Weakness
+
+Several organizations reported intrusions that began at their perimeter firewalls this month. Investigators linked the activity to CVE-2026-76418, a vulnerability in Cisco Secure Firewall ASA and FTD software. Cisco has published fixed releases and recommends upgrading as soon as possible. Until then, defenders should monitor VPN sessions and disable unused remote access features.

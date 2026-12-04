@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+University Researchers Disclose Smart Thermostat Weakness
+
+A team of university researchers presented findings on a weakness in a popular smart thermostat, assigned CVE-2025-48810. The flaw could allow someone on the same Wi-Fi network to change temperature settings. The manufacturer released a patch before the talk, and the researchers say they are not aware of any real-world abuse. They recommend keeping smart home devices on a separate network.

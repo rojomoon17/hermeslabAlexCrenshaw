@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+Telecom Providers Rush to Fix BroadWorks Issue
+
+Phone service providers are updating Cisco BroadWorks servers after a vulnerability, listed in one bulletin as cve-2026-20320, was seen in attacks. The flaw involves how the platform processes certain XML requests. Providers say customer calls were not disrupted, but they are patching out of caution. Cisco has released fixed versions and a workaround for systems that cannot be updated right away.

@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+Ransomware Gang Targets Hospitals With Unpatched Software
+
+A ransomware group has hit three regional hospitals in the past month, according to a joint statement from health officials. The attackers reportedly broke in through an unpatched remote access tool, though officials did not name the specific vulnerability. Patient care was diverted at one hospital for two days. Officials are asking healthcare providers to review remote access systems and confirm that offline backups are working.

@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+Blogging Platform Flaw Exploited to Run Code on Servers
+
+A deserialization bug in Apache Roller is being used to run commands on unpatched blog servers. The flaw, CVE-2026-129448, lets a remote attacker send crafted data that the server trusts without checking. The Apache project has shipped a fix, and site owners running older versions should update today. Hosting providers say they have already seen automated attempts against customer sites.

@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+Windows Update Addresses Exploited Privilege Bug
+
+This month's Windows update includes a fix for CVE–2026–96951, a vulnerability that lets a local attacker gain higher privileges. Microsoft says the bug has been used in limited, targeted attacks. Because the attacker needs some access first, it is often paired with a phishing email or another flaw. Administrators should prioritize the update on shared workstations and servers.

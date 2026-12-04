@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+Critical VPN Flaw Under Active Attack, Vendor Says
+
+A major network security vendor warned that a critical flaw in its VPN appliances is being actively exploited. The company has not yet published an identifier for the issue and says details will follow once more customers have patched. Incident responders report that attackers are using the bug to steal session cookies and move deeper into networks. Organizations are urged to apply the emergency hotfix and reset VPN credentials.
