@@ -1,0 +1,14 @@
+# Secrets: the Telegram bot token lives only in /opt/data/.env on the server
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
