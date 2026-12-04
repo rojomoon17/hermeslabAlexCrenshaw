@@ -1,0 +1,56 @@
+from datetime import datetime, timedelta
+import json
+
+def generate_kev_report():
+    # Load the KEV JSON data
+    with open('known_exploited_vulnerabilities.json', 'r') as file:
+        kev_data = json.load(file)
+    
+    # Extract catalog version and release date
+    catalog_version = kev_data['catalogVersion']
+    release_date_str = kev_data['dateReleased'].split('T')[0]
+    release_date = datetime.strptime(release_date_str, '%Y-%m-%d')
+    
+    # Total entries
+    total_entries = len(kev_data['vulnerabilities'])
+    
+    # Top 10 vendors
+    vendor_counts = {}
+    for entry in kev_data['vulnerabilities']:
+        vendor = entry.get('vendorProject', 'unknown')
+        vendor_counts[vendor] = vendor_counts.get(vendor, 0) + 1
+    
+    top_vendors = sorted(vendor_counts.items(), key=lambda x: (-x[1], x[0]))[:10]
+    
+    # Entries added in the last 30 days before the release date
+    thirty_days_ago = release_date - timedelta(days=30)
+    entries_added_recently = [
+        entry for entry in kev_data['vulnerabilities']
+        if datetime.strptime(entry['dateAdded'], '%Y-%m-%d') >= thirty_days_ago
+    ]
+    
+    # Count of entries added in the last 30 days
+    count_entries = len(entries_added_recently)
+    
+    # Write to kev_report.md
+    with open('kev_report.md', 'w') as report_file:
+        report_file.write('# KEV Report\n\n')
+        report_file.write(f'Catalog Version: `{catalog_version}`\n')
+        report_file.write(f'Release Date: `{release_date_str}`\n\n')
+        
+        report_file.write(f'Total Entries: `{total_entries}`\n\n')
+        
+        report_file.write('Top 10 Vendors:\n\n')
+        for vendor, count in top_vendors:
+            report_file.write(f'- {vendor}: {count}\n')
+        
+        report_file.write(f'\nCount of entries added in the last 30 days: `{count_entries}`\n\n')
+        
+        report_file.write(f'\nRansomware Known/Unknown Counts:\n\n')
+        known_count = sum([entry['knownRansomwareCampaignUse'] == 'Known' for entry in kev_data['vulnerabilities']])
+        unknown_count = total_entries - known_count
+        report_file.write(f'- Known: `{known_count}`\n')
+        report_file.write(f'- Unknown: `{unknown_count}`\n')
+
+# Run the report generation
+generate_kev_report()
