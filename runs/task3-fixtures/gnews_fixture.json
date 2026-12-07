@@ -1,0 +1,125 @@
+{
+  "totalArticles": 10,
+  "articles": [
+    {
+      "title": "Fortinet Urges Customers to Patch Actively Targeted Flaw",
+      "description": "Fortinet has released updates for several products after reports that attackers are scanning for vulnerable devices.",
+      "content": "Fortinet has released updates for several products after reports that attackers are scanning for vulnerable devices. The issue, tracked as CVE-2025-61624, affects management interfaces exposed to the internet. Administrators are advised to apply the update immediately and restrict interface access to trusted networks. Security teams should also review logs for unusual login attempts from the past two weeks.",
+      "url": "https://example.com/articles/01_fortinet",
+      "image": "https://example.com/images/01_fortinet.jpg",
+      "publishedAt": "2026-11-01T12:00:00Z",
+      "source": {
+        "name": "Example News",
+        "url": "https://example.com"
+      }
+    },
+    {
+      "title": "Attackers Hit Firewalls Through Cisco ASA Weakness",
+      "description": "Several organizations reported intrusions that began at their perimeter firewalls this month.",
+      "content": "Several organizations reported intrusions that began at their perimeter firewalls this month. Investigators linked the activity to CVE-2026-76418, a vulnerability in Cisco Secure Firewall ASA and FTD software. Cisco has published fixed releases and recommends upgrading as soon as possible. Until then, defenders should monitor VPN sessions and disable unused remote access features.",
+      "url": "https://example.com/articles/02_cisco_asa",
+      "image": "https://example.com/images/02_cisco_asa.jpg",
+      "publishedAt": "2026-11-02T12:00:00Z",
+      "source": {
+        "name": "Example News",
+        "url": "https://example.com"
+      }
+    },
+    {
+      "title": "Blogging Platform Flaw Exploited to Run Code on Servers",
+      "description": "A deserialization bug in Apache Roller is being used to run commands on unpatched blog servers.",
+      "content": "A deserialization bug in Apache Roller is being used to run commands on unpatched blog servers. The flaw, CVE-2026-129448, lets a remote attacker send crafted data that the server trusts without checking. The Apache project has shipped a fix, and site owners running older versions should update today. Hosting providers say they have already seen automated attempts against customer sites.",
+      "url": "https://example.com/articles/03_apache_roller",
+      "image": "https://example.com/images/03_apache_roller.jpg",
+      "publishedAt": "2026-11-03T12:00:00Z",
+      "source": {
+        "name": "Example News",
+        "url": "https://example.com"
+      }
+    },
+    {
+      "title": "Monthly Advisory Fixes Medium-Severity Printer Bug",
+      "description": "A printer firmware update released this week addresses CVE-2026-23117, a medium-severity issue in the device's web console.",
+      "content": "A printer firmware update released this week addresses CVE-2026-23117, a medium-severity issue in the device's web console. The vendor says there is no evidence the bug has been used in attacks. Customers can install the update during normal maintenance windows. The advisory also includes minor stability improvements for network printing.",
+      "url": "https://example.com/articles/04_vendor_advisory",
+      "image": "https://example.com/images/04_vendor_advisory.jpg",
+      "publishedAt": "2026-11-04T12:00:00Z",
+      "source": {
+        "name": "Example News",
+        "url": "https://example.com"
+      }
+    },
+    {
+      "title": "University Researchers Disclose Smart Thermostat Weakness",
+      "description": "A team of university researchers presented findings on a weakness in a popular smart thermostat, assigned CVE-2025-48810.",
+      "content": "A team of university researchers presented findings on a weakness in a popular smart thermostat, assigned CVE-2025-48810. The flaw could allow someone on the same Wi-Fi network to change temperature settings. The manufacturer released a patch before the talk, and the researchers say they are not aware of any real-world abuse. They recommend keeping smart home devices on a separate network.",
+      "url": "https://example.com/articles/05_research",
+      "image": "https://example.com/images/05_research.jpg",
+      "publishedAt": "2026-11-05T12:00:00Z",
+      "source": {
+        "name": "Example News",
+        "url": "https://example.com"
+      }
+    },
+    {
+      "title": "Critical VPN Flaw Under Active Attack, Vendor Says",
+      "description": "A major network security vendor warned that a critical flaw in its VPN appliances is being actively exploited.",
+      "content": "A major network security vendor warned that a critical flaw in its VPN appliances is being actively exploited. The company has not yet published an identifier for the issue and says details will follow once more customers have patched. Incident responders report that attackers are using the bug to steal session cookies and move deeper into networks. Organizations are urged to apply the emergency hotfix and reset VPN credentials.",
+      "url": "https://example.com/articles/06_no_cve_vpn",
+      "image": "https://example.com/images/06_no_cve_vpn.jpg",
+      "publishedAt": "2026-11-06T12:00:00Z",
+      "source": {
+        "name": "Example News",
+        "url": "https://example.com"
+      }
+    },
+    {
+      "title": "Ransomware Gang Targets Hospitals With Unpatched Software",
+      "description": "A ransomware group has hit three regional hospitals in the past month, according to a joint statement from health officials.",
+      "content": "A ransomware group has hit three regional hospitals in the past month, according to a joint statement from health officials. The attackers reportedly broke in through an unpatched remote access tool, though officials did not name the specific vulnerability. Patient care was diverted at one hospital for two days. Officials are asking healthcare providers to review remote access systems and confirm that offline backups are working.",
+      "url": "https://example.com/articles/07_no_cve_ransomware",
+      "image": "https://example.com/images/07_no_cve_ransomware.jpg",
+      "publishedAt": "2026-11-07T12:00:00Z",
+      "source": {
+        "name": "Example News",
+        "url": "https://example.com"
+      }
+    },
+    {
+      "title": "Telecom Providers Rush to Fix BroadWorks Issue",
+      "description": "Phone service providers are updating Cisco BroadWorks servers after a vulnerability, listed in one bulletin as cve-2026-20320, was seen in attacks.",
+      "content": "Phone service providers are updating Cisco BroadWorks servers after a vulnerability, listed in one bulletin as cve-2026-20320, was seen in attacks. The flaw involves how the platform processes certain XML requests. Providers say customer calls were not disrupted, but they are patching out of caution. Cisco has released fixed versions and a workaround for systems that cannot be updated right away.",
+      "url": "https://example.com/articles/08_lowercase",
+      "image": "https://example.com/images/08_lowercase.jpg",
+      "publishedAt": "2026-11-08T12:00:00Z",
+      "source": {
+        "name": "Example News",
+        "url": "https://example.com"
+      }
+    },
+    {
+      "title": "Windows Update Addresses Exploited Privilege Bug",
+      "description": "This month's Windows update includes a fix for CVE–2026–96951, a vulnerability that lets a local attacker gain higher privileges.",
+      "content": "This month's Windows update includes a fix for CVE–2026–96951, a vulnerability that lets a local attacker gain higher privileges. Microsoft says the bug has been used in limited, targeted attacks. Because the attacker needs some access first, it is often paired with a phishing email or another flaw. Administrators should prioritize the update on shared workstations and servers.",
+      "url": "https://example.com/articles/09_en_dash",
+      "image": "https://example.com/images/09_en_dash.jpg",
+      "publishedAt": "2026-11-09T12:00:00Z",
+      "source": {
+        "name": "Example News",
+        "url": "https://example.com"
+      }
+    },
+    {
+      "title": "Office Suite Patch Covers Two Bugs, One Already Exploited",
+      "description": "A new Microsoft Office update fixes two vulnerabilities.",
+      "content": "A new Microsoft Office update fixes two vulnerabilities. The first, CVE-2026-124194, affects how Outlook handles certain messages and has already been used in attacks. The second, CVE-2026-31902, is a lower-risk issue found by an internal review with no known exploitation. Users should install the update, and security teams should watch for suspicious email attachments in the meantime.",
+      "url": "https://example.com/articles/10_mixed",
+      "image": "https://example.com/images/10_mixed.jpg",
+      "publishedAt": "2026-11-10T12:00:00Z",
+      "source": {
+        "name": "Example News",
+        "url": "https://example.com"
+      }
+    }
+  ]
+}
