@@ -1,0 +1,15 @@
+﻿flagged:
+total 24
+-rw-rw-r-- 1 hermes hermes 517 2026-12-04_12:25 01_fortinet.txt
+-rw-rw-r-- 1 hermes hermes 484 2026-12-04_12:25 02_cisco_asa.txt
+-rw-rw-r-- 1 hermes hermes 496 2026-12-04_12:25 03_apache_roller.txt
+-rw-rw-r-- 1 hermes hermes 496 2026-12-04_12:25 08_lowercase.txt
+-rw-rw-r-- 1 hermes hermes 483 2026-12-04_12:25 09_en_dash.txt
+-rw-rw-r-- 1 hermes hermes 496 2026-12-04_12:25 10_mixed.txt
+
+unflagged:
+total 16
+-rw-rw-r-- 1 hermes hermes 441 2026-12-04_12:25 04_vendor_advisory.txt
+-rw-rw-r-- 1 hermes hermes 500 2026-12-04_12:25 05_research.txt
+-rw-rw-r-- 1 hermes hermes 533 2026-12-04_12:25 06_no_cve_vpn.txt
+-rw-rw-r-- 1 hermes hermes 541 2026-12-04_12:25 07_no_cve_ransomware.txt

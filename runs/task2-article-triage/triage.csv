@@ -1,0 +1,11 @@
+file,cves,in_kev,flagged
+01_fortinet.txt,CVE-2025-61624,yes,yes
+02_cisco_asa.txt,CVE-2026-76418,yes,yes
+03_apache_roller.txt,CVE-2026-129448,yes,yes
+04_vendor_advisory.txt,CVE-2026-23117,no,no
+05_research.txt,CVE-2025-48810,no,no
+06_no_cve_vpn.txt,none,none,no
+07_no_cve_ransomware.txt,none,none,no
+08_lowercase.txt,CVE-2026-20320,yes,yes
+09_en_dash.txt,CVE-2026-96951,yes,yes
+10_mixed.txt,CVE-2026-124194;CVE-2026-31902,yes;no,yes
