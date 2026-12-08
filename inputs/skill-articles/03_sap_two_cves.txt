@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+SAP Patch Day Fixes Exploited NetWeaver Flaw and a New Bug
+
+This month's SAP security update addresses two issues in NetWeaver. The first, CVE-2025-42884, involves how the platform builds database queries and has already been exploited. The second, CVE-2026-1004417, was reported by a partner company and has no known attacks. SAP recommends applying both fixes, starting with the exploited one.

@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+Home Router Flaw Exploited Before a Fix Is Available
+
+Security researchers say criminals are taking over home routers through a flaw in the web management page of a widely sold model. The manufacturer confirmed the problem but has not yet received an identifier for it. Compromised routers are being added to a botnet that floods websites with traffic. Owners should turn off remote management and watch for a firmware update.

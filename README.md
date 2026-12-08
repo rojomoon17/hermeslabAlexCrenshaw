@@ -2,106 +2,117 @@
 
 INF601 - Advanced Programming in Python · Hermes Lab
 
-I used my Hermes agent, running in a container on the course server, to automate three multi-step tasks and to build a reusable skill. The tasks are built around my final project, **Perception Check**, a news feed that flags cybersecurity articles about vulnerabilities on CISA's Known Exploited Vulnerabilities (KEV) list.
+I used my Hermes agent, running in a container on the course server, to automate three multi-step tasks and to build a reusable skill. Everything is built around my final project, **Perception Check**, a news feed that flags cybersecurity articles about vulnerabilities on CISA's Known Exploited Vulnerabilities (KEV) list.
 
-> **Status (Dec 7):** Tasks 1, 2 and 3 complete · the skill not started. Sections marked TODO get filled in as the work happens.
+> **Status (Dec 8):** Tasks 1–3 and the skill are complete.
 
 ## 1. Agent online
 
-- Hermes runs in my container on the course server. I reach it over Telegram (my own bot) and SSH.
-- Model: `hermes-3-llama-3.1-8b`, with a 65K-token context window (from `/status`).
-- The Telegram bot token and allowed-user ID live only in `/opt/data/.env` inside the container. Neither is stored in this repo.
-- TODO: screenshot of the bot replying (token and user ID not visible).
+- Hermes runs `hermes-3-llama-3.1-8b` (65K context) in my container. I reach it over Telegram (my own bot) and SSH.
+- The bot token and allowed-user ID live only in `/opt/data/.env` on the server, never in this repo.
+- `supervisord` starts the gateway automatically once the token is in `.env` and restarts it if it stops (`autorestart=true`).
+- Screenshot: [`runs/bot_screenshot.png`](runs/bot_screenshot.png) — my bot answering `/status` (model, 65K context, session `…022741_413572b0`, the final skill run), below the end of that run.
+
+  ![Hermes bot replying to /status in Telegram](runs/bot_screenshot.png)
 
 ## 2. The three automation tasks
 
-| # | Task | Status | Evidence |
-|---|------|--------|----------|
-| 1 | **KEV catalog report:** turn the CISA KEV JSON into a structured Markdown report | ✅ Done | [`runs/task1-kev-report/`](runs/task1-kev-report/) |
-| 2 | **Article triage:** extract CVE IDs from 10 sample articles, check each against KEV, write a CSV, sort files into `flagged/` and `unflagged/` | ✅ Done | [`runs/task2-article-triage/`](runs/task2-article-triage/) |
-| 3 | **Test-fixture generation:** generate NewsAPI- and GNews-shaped JSON from the sample articles, then validate it with a script | ✅ Done | [`runs/task3-fixtures/`](runs/task3-fixtures/) |
+Each task has an answer key I wrote before the run, a transcript of every round, and the final outputs in [`runs/`](runs/).
 
-### Task 1 — KEV catalog report ✅
-**Goal:** write `kev_report.md` with the catalog version and release date, total entries, top 10 vendors, entries added in the 30 days before release, and ransomware Known/Unknown counts.
+| # | Task | Result | Rounds |
+|---|---|---|---|
+| 1 | **KEV catalog report:** turn the KEV JSON into a Markdown report (version, totals, top 10 vendors, last 30 days, ransomware use) | [`kev_report.md`](runs/task1-kev-report/kev_report.md) matches the [answer key](runs/task1-kev-report/answer_key.md) | 22, in 4 sessions |
+| 2 | **Article triage:** extract CVE IDs from 10 articles, check them against KEV, write a CSV, sort the files into `flagged/` and `unflagged/` | [`triage.csv`](runs/task2-article-triage/triage.csv) matches the [answer key](runs/task2-article-triage/answer_key.md) in every row (6 flagged, 4 unflagged) | 45, in 6 sessions |
+| 3 | **Test fixtures:** generate NewsAPI- and GNews-shaped JSON from the articles, then a validator, then break a fixture on purpose | Both fixtures match the [answer key](runs/task3-fixtures/answer_key.md) byte for byte; the validator passes 10/10 and catches each deliberate break | 14, in 2 sessions |
 
-**Result:** [`kev_report.md`](runs/task1-kev-report/kev_report.md), produced by [`kev_report.py`](runs/task1-kev-report/kev_report.py). It matches my [answer key](runs/task1-kev-report/answer_key.md) exactly: 1,811 entries, 45 added in the last 30 days, Known 362 / Unknown 1,449.
+The articles in [`inputs/articles/`](inputs/articles/) are fictional and contain deliberate edge cases: a lowercase ID, en-dash separators, a 6-digit ID, two IDs in one article, and exploited flaws with no ID.
 
-**How it went:** it took 4 Hermes sessions and 22 rounds of correction; the full list is in [`transcript.md`](runs/task1-kev-report/transcript.md). The main problems:
-- **Wrong counts that looked right.** jq's `length` counted the fields in each entry (12) instead of the entries. Later the agent "counted" entries by grepping bullet lines in its own report, getting 57 and then 47.
-- **Made-up values.** When a query failed, it wrote in placeholder or invented numbers (Known = 0) instead of reading the real field.
-- **False claims of success.** It said results were verified or every section was present when they weren't.
-- **Harness limits.** Repeated "Context length exceeded" and "Response truncated" errors; loops of nested jq quoting; a security scan that blocked writing the file with `python3 -c`; and file writes that were printed into the chat as text but never run.
-
-**What worked:** checking every number against my own answer key; asking for the raw output or the exact command instead of saying "that's wrong"; making it explain an error before editing; and starting a fresh session with scoped rules instead of telling it to "continue".
-
-The loop ended once I gave Hermes the working session-2 script as a reference and told it to "take a step back and assess the cause of the error"; it found that it was parsing the full timestamp as a date. TODO: how the final `kev_report.py` in this repo was put in place, and adding its header.
-
-### Task 2 — Article triage ✅
-**Goal:** for each of 10 articles, extract the CVE IDs, check each against the KEV catalog, write `triage.csv` (`file,cves,in_kev,flagged`), copy the article into `flagged/` or `unflagged/`, and verify the totals. The inputs are 10 fictional articles in [`inputs/articles/`](inputs/articles/), with deliberate edge cases: a 6-digit CVE ID, a lowercase ID, en-dash separators, two CVEs in one article, and two articles about exploited flaws that give **no** CVE ID.
-
-**Result:** [`triage.py`](runs/task2-article-triage/triage.py) produces [`triage.csv`](runs/task2-article-triage/triage.csv) and the folders listed in [`folders.txt`](runs/task2-article-triage/folders.txt). It matches my [answer key](runs/task2-article-triage/answer_key.md) in every row: **6 flagged, 4 unflagged, 9 unique CVEs**, with all five edge cases handled (`cve-` in any case, `–` or `-` separators, 4–7 digit numbers, several IDs per article joined with `;`, and articles without an ID left unflagged). Re-running the script from another folder reproduced the CSV byte for byte.
-
-**How it went:** 45 rounds over Dec 4 and Dec 7, in six Hermes sessions; the full list is in [`transcript.md`](runs/task2-article-triage/transcript.md), with Hermes's own message history in [`hermes_history.txt`](runs/task2-article-triage/hermes_history.txt). The main problems:
-- **Invented results.** For about two hours on Dec 4, Hermes showed CSVs with TRUE/FALSE columns, fixes, line numbers and debug values (`'False'`, length `60`) that existed only in its replies. Its own tool output in the same turns said every article was `none`. A check of the server showed `triage.py` had never had a KEV lookup at all. The real files from that point are in [`before_reset/`](runs/task2-article-triage/before_reset/).
-- **Tool calls that never ran.** It often printed a `write_file` call as JSON text, or showed code and said "updated" without writing it. From Dec 4 16:26 it stopped making real tool calls altogether, even in fresh sessions, and invented a directory listing with files that don't exist.
-- **Edits that broke working code.** A regex fix for the lowercase ID broke six other rows; a `patch` tool stacked three copies of the same line; a full rewrite after `/new` replaced a 9/10 script with a broken one; `nonlocal` at module level; a CSV written to a file that was already closed.
-- **Finding the cause but not acting.** Twice it named the right cause and then only re-ran the failing script, ignoring its own loop warnings.
-
-**What fixed the tool calls:** the one reliable session had a much smaller system prompt (about 6.7K characters vs. 17K) because it had no skills index. Removing the `skills` toolset from the Telegram config brought real tool calls back in the next session. (Skills must be turned back on for the skill part of the lab.)
-
-**What worked:** checking the files on the server after every step instead of trusting the reply; one small change per message; showing all 10 output lines every time so regressions can't hide; replacing the whole file with a known-good version when patches piled up, then switching to a short `patch` when the full file got too large for a valid tool call; making the backup the last command, chained with `&&`, so it only runs if everything succeeds; and, after two failed hints on the same line, giving the exact line.
-
-### Task 3 — Test-fixture generation ✅
-**Goal:** turn the same 10 articles into test fixtures for Perception Check: `newsapi_fixture.json` in the NewsAPI `/v2/everything` shape and `gnews_fixture.json` in the GNews `/v4/search` shape, then `validate_fixtures.py` to check both (keys and types, article count vs. total, ISO 8601 UTC dates, titles vs. the article files, no duplicate URLs), and finally break a fixture on purpose to prove the validator catches it. Every value is clearly fake (`example.com` URLs, fixed November dates), and the article text has to stay exactly as written, so the lowercase `cve-2026-20320` and the en-dash `CVE–2026–96951` survive for the final project's extractor to handle.
-
-**Result:** [`generate_fixtures.py`](runs/task3-fixtures/generate_fixtures.py) writes both fixtures, and they match my [answer key](runs/task3-fixtures/answer_key.md) **byte for byte** (same SHA-256), with all 9 CVE IDs intact. [`validate_fixtures.py`](runs/task3-fixtures/validate_fixtures.py) prints 10/10 PASS on the real fixtures. In step 4, one broken date gave exactly one `FAIL`, `9/10` and exit code 1, and regenerating restored byte-identical files. The validator was also run against other deliberately broken copies (wrong total, wrong type, duplicate URL, wrong title), and each check failed when it should.
-
-**How it went:** 14 rounds in two Hermes sessions on Dec 7; the full list is in [`transcript.md`](runs/task3-fixtures/transcript.md). The main problems:
-- **Invalid tool calls from escaping.** The first `write_file`, for a script of only ~1,200 characters, was rejected five times as "Unrepairable tool_call arguments". The code was full of double quotes and `"\n"`, which the model has to escape inside the JSON tool call. Asking for single-quoted Python with no backslashes or f-strings fixed it: every later write worked, up to 2,338 bytes.
-- **Invented results, three times.** In rounds 4, 10 and 13 it made no tool call at all and answered within seconds with output built from my prompt: a made-up `DeprecationWarning`, a fake 10/10, and a fake step 4 with the same "SHA-256" for two different files. The files on the server were unchanged each time.
-- **Changing code it was told to write.** It rewrote the type check into a loop that crashed, then rewrote the whole file twice more without fixing the cause and pasted code into its replies. A rewrite also silently dropped the required header.
-- **My own setup and reference mistakes.** I sent the first prompts before copying the articles to the server, and the reference hashes in the answer key were first built with Windows CRLF line endings, so Hermes's correct file looked wrong until the fields were compared.
-
-**What worked:** single quotes and no backslashes in generated code; one step per message, with the step split again when it grew (the validator in two parts); a check command that shows something a fake can't easily match (file size, `head`, SHA-256); answering invented output with "you made no tool call; actually call it, never write the output yourself", which worked every time; naming the exact line and why it's wrong; and testing the validator against broken copies instead of trusting a row of PASS lines.
+**What went wrong** (details in each task's `transcript.md`):
+- **Task 1:** wrong counts that looked right (jq counted fields instead of entries), invented values when a query failed, and claims of "verified" that weren't true. The final `kev_report.py` came from a later Hermes session that isn't in the Telegram exports.
+- **Task 2:** for about two hours Hermes showed CSVs and fixes that existed only in its replies; the server showed `triage.py` had no KEV lookup at all. Then it stopped making real tool calls entirely. The cause was the large skills index in its system prompt: with the `skills` toolset removed from the Telegram config, real tool calls came back.
+- **Task 3:** `write_file` calls were rejected as invalid JSON when the code had double quotes and `\n`; single-quoted Python with no backslashes fixed it. Three times it invented a whole result without calling any tool.
 
 ## 3. The skill: `kev-triage`
 
-TODO: what it does, v1 → v2 and why, and a link to the run in [`runs/skill-run/`](runs/skill-run/). The skill files are in [`skill/`](skill/), copied from `/opt/data/skills/`.
+**What it does:** it reads a folder of article files, finds the local KEV snapshot, and writes a fixed-format report. The report has one line per article (the CVE IDs found, which are in KEV, and whether the article is flagged) and ends with the caveat **"no CVE ID does not mean not exploited"**, listing the articles that need a manual check. IDs are matched in any case, with a hyphen or an en dash, and with 4–7 digits, then normalized and deduplicated. These are the same rules Perception Check needs.
+
+- **Files:** [`skill/kev-triage/`](skill/kev-triage/) (`SKILL.md` and `scripts/kev_triage.py`), copied from `/opt/data/skills/`. The run, the answer key and the Telegram export are in [`runs/skill-run/`](runs/skill-run/).
+- **Invoked** with `/kev_triage <instruction>` in Telegram. The gateway inserts the whole SKILL.md into the message, so the `skills` toolset could stay off. A new skill is only recognized after a gateway restart.
+- **Tested** on 4 new fictional articles in [`inputs/skill-articles/`](inputs/skill-articles/), each with an edge case.
+
+**v1 → v2:**
+
+| | [v1](runs/skill-run/SKILL_v1.md) | [v2](skill/kev-triage/SKILL.md) |
+|---|---|---|
+| Design | Steps in prose: find the KEV file, apply the regex, cross-reference, write the report | Find the KEV file, then run the helper script with the exact path found, and show its output |
+| Run in a new conversation | **Failed:** Hermes wrote its own Python one-liners, which failed, and no report was written | **Passed:** the report matched the answer key byte for byte |
+
+- **Why v1 failed:** it left the code to the model on every run. That code failed as invalid tool calls or as invalid Python.
+- **What v2 changed:** the logic moved into a tested script, so the model only has to find the file, run the script and show the output.
+- **One more fix:** in the first v2 run Hermes guessed the KEV path before `find` had answered. Its reply then showed an old report as if it were new. Step 2 now says to use the exact path from step 1 and never guess it.
 
 ## 4. How I directed the agent
 
-Draft from Tasks 1–3; to be extended after the skill:
-1. **Write an answer key first,** so every result can be checked independently.
-2. **Give a goal, then watch the commands.** Ask for the exact command and the raw output whenever a number looks off.
-3. **Correct without giving the answer.** Point at the symptom ("the list and the count disagree") and let it find the cause.
-4. **Change strategy when it loops.** Stop jq and write a Python script; stop patching and rewrite the whole file; stop the session and start a fresh one.
-5. **Save lessons as rules.** During Task 1, I had Hermes save output rules to its persistent memory: no code or file contents in replies, one-sentence summaries, replies under 10 lines, and checking results with short commands (`wc -l`, `head`, `py_compile`).
-6. **Check the file system, not the reply.** In Task 2 the replies and the server disagreed again and again; only reading the actual file and re-running the script settled it.
-7. **Keep each request and each edit small.** One change per message, all output lines shown, a short `patch` instead of a full rewrite once the file grows, and a backup that only happens after a successful run.
-8. **Shape the code for the tool call.** In Task 3, single-quoted Python with no backslashes or f-strings avoided the invalid tool-call JSON that had blocked even small writes.
-9. **Make fakes easy to spot, and test the tester.** Ask for output a fake can't easily match (sizes, hashes, `head`), confirm that `/new` really started a new session, and prove a validator can fail by running it on broken copies.
+**The loop:** I gave Hermes a goal and rules in one message. It made tool calls on the server. I checked the real files against my answer key, then sent one correction and repeated. When it went off track, these five things fixed it most often:
+
+1. **Check the files, not the reply.** Hermes often reported results that weren't on disk. Reading the real file, re-running the script and checking its session log settled every disagreement.
+2. **One small change per message.** Large rewrites failed or broke working code. Once a file grew, short edits (`patch`, or exact `sed` lines) worked better.
+3. **Write code the tool call can carry.** Single quotes, no backslashes and no f-strings ended most of the invalid tool calls.
+4. **Ask for proof a fake can't match.** Raw output, file sizes and hashes exposed invented results. I also confirmed that `/new` really started a new session, and moved old outputs aside before a test run.
+5. **Change strategy when it loops.** I started a fresh session with a self-contained prompt, gave it a known-good reference, or, after two failed hints, gave it the exact line.
 
 ## 5. Hermes vs. Claude Code
 
-TODO. Notes so far:
-- **Similar:** the same propose → run tool → observe loop; file and terminal tools; command approval (Hermes's "Approved for session" and security scan vs. Claude Code's permission prompts).
-- **Different:** Hermes keeps memory across sessions and is reachable from my phone over Telegram, but it runs a small 8B model on a shared server I don't control. That meant a small context window, truncated replies, slow streaming when the server was busy, and needing to manage context myself (`/compress`, `/new`, rules saved to memory).
-- **Tool calling is fragile on a small model.** In Task 2 the 8B model sometimes wrote tool calls as plain text, so nothing ran and nothing reported an error. This happened consistently once the system prompt included a large skills index. Its harness also rejected long `write_file` calls as invalid JSON. Every request also fails once (HTTP 400, asking for 65,536 output tokens) before a retry succeeds.
+On paper they're similar: both are harnesses around a model, with the same loop (plan, call a tool, read the result), terminal and file tools, approval before risky commands, and the same `SKILL.md` format. Hermes adds a memory that persists across sessions and a Telegram front end, and it runs a small 8B model on a server I don't control. Using them felt very different, though:
+
+- **Trust.** I stopped trusting anything Hermes said it had done until I saw it on the server. Task 1 set the tone: Hermes reported its entry counts confidently, and they were wrong every time (it counted 12 fields per entry, then grepped its own report and got 57, then 47). Only my answer key of 45 caught them. Claude Code's results I mostly trusted and spot-checked.
+- **Directing.** I started out giving Hermes hints so it would work out the fix itself, the way I'd guide a person. That proved too unreliable, so I switched to having Claude Code write exact, step-by-step prompts for Hermes. Claude Code could take a whole goal; Hermes needed one small, fully specified step at a time.
+- **Pace.** Hermes was frustrating and slow: retries, long streamed replies, and failures that never showed in the chat. Each task took between 14 and 45 rounds.
+- **What I'd use each for.** Claude Code for real work. Hermes only for small, well-defined jobs whose results I can check.
 
 ## 6. Connection to my final project: MCP server vs. Agent Skill
 
-TODO: confirm or revise the Week-13 choice (MCP server). Task 1 already argues for keeping the rules in code: the agent repeatedly reported unverified results, so per-user scoping and read-only limits should be enforced by a server, not left to the model to follow.
+**I'm keeping the MCP server** from my Week-13 outline.
+
+- **A skill only describes a procedure, and the model has to follow it.** Even v2 of my skill was only reliable once the logic moved into a script, and the model still guessed a path and presented an old report as new.
+- **An MCP server enforces its rules in code.** It controls which tools exist, what they accept and what they return. Perception Check's agent feature works with user data, so its limits have to be enforced, not requested.
+- **What carries over:** the CVE rules tested here go into the final project's extraction code, and the sample articles and Task 3 fixtures become its test data.
 
 ## Repo layout
 
 ```
-inputs/    KEV snapshot (catalog 2026.12.03) and the sample articles
-runs/      per-task transcripts, answer keys, outputs, and Telegram exports
-skill/     the kev-triage skill copied from /opt/data/skills
+inputs/    KEV snapshot (catalog 2026.12.03), articles/ (Tasks 2-3), skill-articles/ (skill)
+runs/      task1-kev-report/ task2-article-triage/ task3-fixtures/ skill-run/
+           (answer keys, transcripts, outputs, Telegram exports)
+skill/     kev-triage/ (SKILL.md + scripts/kev_triage.py), copied from /opt/data/skills
 ```
 
 ## AI Usage
 
-- **Hermes agent:** wrote and ran the Task 1 commands and `kev_report.py` (also `count_script.py`, a helper that counted the wrong way), producing `kev_report.md` across 3 sessions under my direction. In Task 2 it wrote and ran `triage.py` (extraction, KEV lookup, CSV, folder copies, totals) under my direction; some lines came from prompts I sent, as marked *(CC)* in the transcript (for example, the final regex pattern and the `global` fix). In Task 3 it wrote and ran `generate_fixtures.py` and `validate_fixtures.py`, produced both fixtures and ran the deliberate-break test, under my direction. The Task 3 prompts described the code closely (for example, the field rules, the type-spec dicts and the exact check expressions, all drafted by Claude Code and marked *(CC)*), and the line-22 fix and the header patch followed those prompts. TODO: the skill.
-- **Claude Code:** helped plan the lab (task ideas, repo layout, README outline); supplied the PowerShell commands for the Task 1 answer key; suggested correction prompts during Task 1; summarized the Telegram exports into `transcript.md`; pulled the best-working script out of the chat log and tested it; wrote the 10 fictional sample articles for Task 2 (with CVEs chosen from the KEV snapshot); wrote the Task 2 answer key (`runs/task2-article-triage/answer_key.md`) and the PowerShell command that checks it; drafted the Task 2 Hermes prompts and SCP commands; checked the real Task 2 files over SSH (finding that the CSVs Hermes showed in chat were never on disk) and copied them into `runs/task2-article-triage/before_reset/` as evidence; exported Hermes's Task 2 session history read-only from `state.db` (`hermes_history.txt`) and summarized it, together with its SSH checks, into the Task 2 `transcript.md`; checked the server after each Hermes step on Dec 7 (files, re-runs, session history and logs, all read-only); traced the tool-call failures to the skills index in the system prompt and suggested removing the `skills` toolset (I made the config change and restarted the gateway); recovered earlier working versions of `triage.py` from its checks so I could give them back to Hermes; drafted the Dec 7 prompts, including the exact lines given after repeated failures; copied the final `triage.py`, `triage.csv` and folder listing into the repo; proposed the Task 3 fixture rules (field sources, placeholder URLs, fixed dates, validator checks and output format) and wrote the Task 3 answer key (`runs/task3-fixtures/answer_key.md`) and its checker script (`check_fixtures.ps1`); drafted the Task 3 setup commands and Hermes prompts (marked *(CC)* in its transcript); checked the server after each Task 3 step (files, re-runs of Hermes's scripts from `/tmp`, its validator on deliberately broken copies, session history and logs, all read-only) and wrote the Task 3 `transcript.md` from those checks; copied the final Task 3 scripts and fixtures into the repo; drafted the Task 3 write-up in this README and the findings and lessons in its transcript; and created this README's structure and drafts, including the Task 2 write-up.
-- **Me:** TODO, in my own words: the goals and prompts I gave, the corrections I made, how I verified results, and what I changed or wrote myself.
+Prompts drafted by Claude Code are marked *(CC)* in each transcript. All scripts and outputs in `runs/` and `skill/` were written and run by Hermes on the server, except where noted below.
+
+- **Hermes agent** (under my direction):
+  - **Task 1:** wrote and ran `kev_report.py` and `count_script.py`, a helper that counted the wrong way.
+  - **Task 2:** wrote and ran `triage.py`, which produced the CSV and folders.
+  - **Task 3:** wrote and ran `generate_fixtures.py` and `validate_fixtures.py`, and ran the deliberate-break test.
+  - **The skill:** wrote SKILL.md v1 and the helper script, applied the v2 changes, and ran the skill.
+  - **Lines from Claude Code prompts:** in Tasks 2 and 3 and the skill, some lines came closely or exactly from *(CC)* prompts. Examples: the final Task 2 regex, the Task 3 check expressions, the `sed` and `cat >>` commands that finished the skill script, and the v2 step wording.
+- **Claude Code:**
+  - **Planning:** planned the lab with me (tasks, repo layout, README outline).
+  - **Test material:** wrote the 14 fictional articles, the answer keys and their checker scripts (Tasks 2 and 3 and the skill), and the commands for the Task 1 answer key.
+  - **Prompts:** drafted many of my prompts, marked *(CC)*.
+  - **Checking Hermes:** checked Hermes's work on the server read-only after each step (files, re-runs, session history, logs). It traced the Task 2 tool-call failure to the skills index; I made the config change.
+  - **Repo copies:** copied the final files and Telegram exports into the repo, after checking them for secrets.
+  - **Writing:** wrote the transcripts from the exports and its checks, and drafted this README.
+  - **Edits to Hermes's files:** added the required header to the repo copies of the two Task 1 scripts.
+  - **Skill design:** proposed the v2 helper-script design and tested it with a private reference script that is not in the repo.
+- **Me:**
+  - Created the Telegram bot with BotFather and set up `/opt/data/.env` over SSH.
+  - Set up user environment variables so Claude Code could connect to the container to verify and test Hermes's output.
+  - Wrote the Task 1 goal and all 22 of its corrections myself.
+  - Started by hinting so Hermes would find fixes itself. When that proved unreliable, I switched to exact prompts drafted by Claude Code.
+  - Sent every message to Hermes, approved its commands, and managed sessions (`/new`, `/restart`, `/stop`, `/compress`).
+  - Removed the `skills` toolset from the Telegram config and restarted the gateway.
+  - Ran setup, copy and git commands in PowerShell; Claude Code drafted some of them and ran others directly.
+  - Chose to keep the MCP server for my final project.
+  - Wrote no code myself.

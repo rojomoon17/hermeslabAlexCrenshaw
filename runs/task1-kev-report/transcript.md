@@ -59,7 +59,7 @@ Restarted with the full goal plus rules: no large output in the chat, at most 20
 
 ## Result
 At 05:44 the agent reported: version 2026.12.03, 1,811 entries, the same top 10 (Fortinet and Linux tied at 32), **45** entries added in the 30 days before release, Known 362 / Unknown 1,449. That matches `answer_key.md`.
-The `kev_report.py` in this repo (function `generate_report`, full JSON path, `__main__` guard) is not the version shown in the chat at 05:44. **[Alex: say how it ended up as the final file, e.g. edited by hand over SSH, and confirm the header is added.]**
+The `kev_report.py` in this repo (function `generate_report`, full JSON path, `__main__` guard) is not the version shown in the chat at 05:44: Hermes wrote it in a later session that isn't in these Telegram exports. Its 3-line header was added to the repo copy by Claude Code on Dec 8 (the server copy has none).
 
 ## What I learned about directing the agent
 - The agent often **said** it had verified something when it hadn't (rounds 2, 8, 11, 14). Only my answer key and checking the report against the goal caught those.

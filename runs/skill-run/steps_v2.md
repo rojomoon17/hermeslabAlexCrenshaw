@@ -1,0 +1,4 @@
+1. Locate the KEV file: use the path the user gives; otherwise run find /opt/data/work -name known_exploited_vulnerabilities.json and use the first line of its output. Never print the KEV entries into the chat.
+2. Run the helper script with the terminal tool instead of writing any code yourself: python3 /opt/data/skills/kev-triage/scripts/kev_triage.py <articles folder> <KEV path> <work folder>/kev_triage_report.txt
+3. What the script does: it finds CVE IDs with the regex (?i)cve[-–]([0-9]{4})[-–]([0-9]{4,7})(?![0-9]) (any case, hyphen or en dash, 4 to 7 digits), normalizes them to CVE-YYYY-NNNN without duplicates, flags an article if at least one ID is a cveID in the KEV file, and writes the report in the format below.
+4. Show the report exactly as the script printed it. If the script fails, show the error and stop; never write the report yourself.

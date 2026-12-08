@@ -1,0 +1,13 @@
+KEV TRIAGE REPORT
+Catalog version: 2026.12.03
+Articles: 4
+Flagged: 3
+Unflagged: 1
+
+01_mitel_lowercase.txt: CVE-2026-133323 | in KEV: CVE-2026-133323 | FLAGGED
+02_vcenter_en_dash.txt: CVE-2026-123890 | in KEV: CVE-2026-123890 | FLAGGED
+03_sap_two_cves.txt: CVE-2025-42884, CVE-2026-1004417 | in KEV: CVE-2025-42884 | FLAGGED
+04_no_cve_router.txt: none | in KEV: none | NOT FLAGGED
+
+CAVEAT: no CVE ID does not mean not exploited.
+No CVE ID found in: 04_no_cve_router.txt

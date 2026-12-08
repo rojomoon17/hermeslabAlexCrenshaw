@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+Collaboration Servers Hit Through Command Injection Bug
+
+Attackers are breaking into Mitel MiCollab servers that were left unpatched after a fix shipped last month. One advisory lists the flaw as cve-2026-133323 and says it lets a remote attacker run operating system commands on the server. Mitel has asked customers to upgrade and to look for unknown accounts. A later bulletin repeated the warning for CVE-2026-133323 and added signs of compromise to watch for.

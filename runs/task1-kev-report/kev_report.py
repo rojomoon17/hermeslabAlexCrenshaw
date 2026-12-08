@@ -1,3 +1,7 @@
+# INF601 - Advanced Programming in Python
+# Alex Crenshaw
+# Hermes Lab
+
 from datetime import datetime, timedelta
 import json
 def generate_report():

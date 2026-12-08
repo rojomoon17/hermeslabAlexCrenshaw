@@ -1,3 +1,7 @@
+# INF601 - Advanced Programming in Python
+# Alex Crenshaw
+# Hermes Lab
+
 import os
 
 with open('/opt/data/work/task1/kev_report.md', 'r') as file:

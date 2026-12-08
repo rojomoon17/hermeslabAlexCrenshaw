@@ -1,0 +1,5 @@
+[Fictional test article for INF601 Hermes Lab]
+
+vCenter Authentication Bypass Added to Emergency Patch List
+
+Broadcom is urging VMware vCenter customers to patch CVE–2026–123890, an authentication bypass that attackers have used to reach management consoles. The flaw lets someone skip the login check by reaching the service through an alternate path. Government agencies have been told to apply the fix within three weeks. Administrators who cannot patch right away should block access to vCenter from untrusted networks.
